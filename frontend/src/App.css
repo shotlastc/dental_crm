@@ -1,0 +1,163 @@
+:root {
+  --glass-bg: rgba(255, 255, 255, 0.15);
+  --glass-border: rgba(255, 255, 255, 0.2);
+  --glass-shadow: rgba(31, 38, 135, 0);
+  --calendar-bg: rgba(248, 250, 252, 0.8);
+}
+
+/* body {
+  background: linear-gradient(45deg, #4299e1, #667eea);
+  min-height: 100vh;
+} */
+
+.fc {
+  font-family: "Inter", sans-serif !important;
+  font-size: 14px !important;
+  background: var(--calendar-bg);
+  color: #1a202c;
+  border-radius: 10px;
+  overflow: hidden;
+  backdrop-filter: blur(1px);
+  -webkit-backdrop-filter: blur(1px);
+  border: 1px solid var(--glass-border);
+  box-shadow: 0 8px 32px 0 var(--glass-shadow);
+  padding: 4px;
+}
+
+/* Убираем серые линии */
+.fc-theme-standard td,
+.fc-theme-standard th {
+  border-color: rgba(13, 19, 27, 0.1) !important;
+}
+
+/* Заголовок */
+.fc-toolbar-title {
+  font-size: 16px !important;
+  font-weight: 600;
+  color: #2d3748;
+  text-transform: capitalize;
+}
+
+/* Кнопки */
+.fc-button {
+  background: var(--glass-bg) !important;
+  border: 1px solid rgba(255, 255, 255, 0.3) !important;
+  border-radius: 12px !important;
+  padding: 8px 16px !important;
+  font-size: 0.9rem !important;
+  color: #2d3748 !important;
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  transition: all 0.2s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* .fc-next-button {
+  width: 50px !important;
+} */
+
+/* Hover только на устройствах с мышью */
+@media (hover: hover) {
+  .fc-button:hover {
+    background: rgba(255, 255, 255, 0.25) !important;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    border-color: rgba(255, 255, 255, 0.5) !important;
+  }
+}
+
+/* Активное состояние для всех устройств */
+.fc-button:active {
+  transform: translateY(0);
+  background: rgba(255, 255, 255, 0.2) !important;
+  border-color: rgba(255, 255, 255, 0.5) !important;
+  transition: all 0.1s ease;
+}
+
+/* Убираем outline при фокусе */
+.fc-button:focus {
+  outline: none !important;
+  box-shadow: none !important;
+}
+
+/* Выбранное состояние для кнопок переключения видов */
+.fc-button-active {
+  background: rgba(255, 255, 255, 0.25) !important;
+  border-color: rgba(255, 255, 255, 0.5) !important;
+}
+
+/* События */
+.fc-event {
+  border-radius: 12px !important;
+  padding: 2px 2px !important;
+  background: rgba(37, 99, 235, 0.85) !important;
+  border: 1px solid rgba(37, 99, 235, 0.9) !important;
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.2);
+  transition: all 0.3s ease;
+  color: #ffffff !important;
+  font-weight: 500;
+  text-overflow: ellipsis;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+.fc-event-title {
+  white-space: wrap;
+  overflow: hidden; /* Скрывает текст, который не помещается */
+  /* text-overflow: ellipsis; Показывает многоточие для обрезанного текста */
+}
+
+.fc-event:hover {
+  transform: translateY(-2px) scale(1.02);
+  box-shadow: 0 8px 16px rgba(37, 99, 235, 0.3);
+  background: rgba(37, 99, 235, 0.95) !important;
+}
+
+/* События со статусом "done" */
+.event-done {
+  background: rgba(72, 187, 120, 0.85) !important;
+  border: 1px solid rgba(72, 187, 120, 0.9) !important;
+  box-shadow: 0 4px 12px rgba(72, 187, 120, 0.2) !important;
+}
+
+.event-done:hover {
+  box-shadow: 0 8px 16px rgba(72, 187, 120, 0.3) !important;
+  background: rgba(72, 187, 120, 0.95) !important;
+}
+
+.fc-timegrid-slot {
+  height: 80px !important;
+}
+
+/* Сегодняшний день */
+.fc-day-today {
+  background: rgba(66, 153, 225, 0.1) !important;
+  /* backdrop-filter: blur(8px); */
+}
+
+/* Заголовки колонок */
+.fc-col-header-cell {
+  background: var(--glass-bg);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  padding: 12px 0 !important;
+}
+
+/* Временная шкала */
+.fc-timegrid-axis {
+  background: var(--glass-bg);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+}
+
+.fc-timegrid-col,
+.fc-col-header-cell {
+  min-width: 160px; /* шире клетки */
+}
+
+/* Hover эффект для ячеек */
+.fc-timegrid-col:hover {
+  background: rgba(255, 255, 255, 0.05);
+  transition: background 0.3s ease;
+}

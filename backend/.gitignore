@@ -1,0 +1,7 @@
+.env
+.venv
+__pycache__
+poetry.lock
+migration/versions/
+uploads/
+.pytest_cache
